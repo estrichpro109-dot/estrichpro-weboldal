@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ügyfélvélemények | ESTRICH PRO</title>
+  <meta name="description" content="Olvasd el ügyfeleink véleményeit az ESTRICH PRO estrich betonozási munkáiról, és oszd meg saját tapasztalatodat!">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #101010;
+      color: #fff;
+      line-height: 1.6;
+    }
+    header {
+      padding: 22px 7%;
+      background: #080808;
+      border-bottom: 1px solid #292929;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    .logo {
+      font-size: 23px;
+      font-weight: 900;
+      letter-spacing: 2px;
+    }
+    .logo span { color: #d6a52b; }
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      margin-left: 18px;
+      font-size: 14px;
+    }
+    nav a:hover { color: #d6a52b; }
+    main {
+      max-width: 1000px;
+      margin: auto;
+      padding: 65px 22px;
+    }
+    .intro { text-align: center; margin-bottom: 42px; }
+    .intro small {
+      color: #d6a52b;
+      letter-spacing: 3px;
+      font-weight: bold;
+    }
+    h1 { font-size: clamp(32px, 6vw, 52px); margin: 12px 0; }
+    .intro p { color: #aaa; }
+    .reviews {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 18px;
+    }
+    .review {
+      background: #1b1b1b;
+      border: 1px solid #303030;
+      border-radius: 12px;
+      padding: 25px;
+    }
+    .stars { color: #d6a52b; letter-spacing: 4px; }
+    .review p { font-size: 18px; font-weight: bold; }
+    .review small { color: #999; }
+    .form-box {
+      margin-top: 55px;
+      padding: 30px;
+      background: #1b1b1b;
+      border: 1px solid #333;
+      border-radius: 12px;
+    }
+    h2 { font-size: 28px; }
+    label { display: block; margin: 17px 0 7px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 14px;
+      background: #101010;
+      color: white;
+      border: 1px solid #444;
+      border-radius: 7px;
+      font: inherit;
+    }
+    textarea { min-height: 120px; resize: vertical; }
+    button {
+      margin-top: 20px;
+      padding: 14px 25px;
+      background: #d6a52b;
+      color: #111;
+      border: 0;
+      border-radius: 7px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #888;
+      border-top: 1px solid #292929;
+    }
+    @media(max-width: 600px) {
+      header { justify-content: center; text-align: center; }
+      nav a { margin: 0 8px; }
+      main { padding-top: 42px; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">ESTRICH<span>PRO</span></div>
+  <nav>
+    <a href="index.html">Főoldal</a>
+    <a href="ertekeles.html">Értékelések</a>
+  </nav>
+</header>
+
+<main>
+  <section class="intro">
+    <small>ÜGYFELEINK VÉLEMÉNYE</small>
+    <h1>A minőség magáért beszél.</h1>
+    <p>Számunkra az elégedett ügyfél a legfontosabb visszajelzés.</p>
+  </section>
+
+  <section class="reviews">
+    <article class="review">
+      <div class="stars">★★★★★</div>
+      <p>„Igényes, precíz munka.”</p>
+      <small>Ügyfélvélemény</small>
+    </article>
+    <article class="review">
+      <div class="stars">★★★★★</div>
+      <p>„Minőség elérhető áron.”</p>
+      <small>Ügyfélvélemény</small>
+    </article>
+    <article class="review">
+      <div class="stars">★★★★★</div>
+      <p>„Minden a megbeszéltek szerint ment.”</p>
+      <small>Ügyfélvélemény</small>
+    </article>
+  </section>
+
+  <section class="form-box">
+    <h2>Írd meg a véleményed!</h2>
+    <p>Oszd meg velünk és másokkal a tapasztalatodat!</p>
+    <form action="mailto:info@estrichpro.hu" method="post" enctype="text/plain">
+      <label for="nev">Neved</label>
+      <input id="nev" name="Név" required placeholder="Add meg a neved">
+
+      <label for="ertekeles">Értékelés</label>
+      <select id="ertekeles" name="Értékelés">
+        <option value="5 csillag">★★★★★ – Kiváló</option>
+        <option value="4 csillag">★★★★ – Nagyon jó</option>
+        <option value="3 csillag">★★★ – Jó</option>
+        <option value="2 csillag">★★ – Elfogadható</option>
+        <option value="1 csillag">★ – Fejlesztendő</option>
+      </select>
+
+      <label for="velemeny">Véleményed</label>
+      <textarea id="velemeny" name="Vélemény" required placeholder="Írd le a tapasztalatodat..."></textarea>
+
+      <button type="submit">Vélemény elküldése</button>
+    </form>
+  </section>
+</main>
+
+<footer>© 2026 ESTRICH PRO – Minőség, precizitás, megbízhatóság.</footer>
+</body>
+</html>
