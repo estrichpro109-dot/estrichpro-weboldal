@@ -1,4 +1,4 @@
-name: Add Lidl reference video
+name: Add Lidl and Coop reference videos
 
 on:
   push:
@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Insert Lidl video into references
+      - name: Insert Lidl and Coop videos into references
         run: |
           python - <<'PY'
           from pathlib import Path
@@ -24,17 +24,29 @@ jobs:
           pos = s.find(marker, section)
           if pos < 0:
               raise SystemExit("References grid closing marker not found")
-          video = '''        <figure class="work">
+          videos = [
+              ('''        <figure class="work">
             <video controls preload="metadata" playsinline style="display:block;width:100%;height:260px;object-fit:cover;background:#111">
               <source src="3849.mp4" type="video/mp4">
               A böngésző nem támogatja a videólejátszást.
             </video>
             <figcaption>Lidl – Nyíregyháza | 1517 m² estrich kivitelezés</figcaption>
           </figure>
-      '''
-          if "Lidl – Nyíregyháza | 1517 m² estrich kivitelezés" not in s:
-              s = s[:pos] + video + s[pos:]
-              p.write_text(s, encoding="utf-8")
+      ''', "Lidl – Nyíregyháza | 1517 m² estrich kivitelezés"),
+              ('''        <figure class="work">
+            <video controls preload="metadata" playsinline style="display:block;width:100%;height:260px;object-fit:cover;background:#111">
+              <source src="3893.mp4" type="video/mp4">
+              A böngésző nem támogatja a videólejátszást.
+            </video>
+            <figcaption>Coop | körülbelül 800 m² estrich kivitelezés</figcaption>
+          </figure>
+      ''', "Coop | körülbelül 800 m² estrich kivitelezés"),
+          ]
+          for video, caption in videos:
+              if caption not in s:
+                  s = s[:pos] + video + s[pos:]
+                  pos += len(video)
+          p.write_text(s, encoding="utf-8")
           PY
       - name: Commit website update
         run: |
