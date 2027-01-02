@@ -1,0 +1,53 @@
+name: Add Lidl reference video
+
+on:
+  push:
+    paths:
+      - ".github/workflows/add-lidl-video.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  add-video:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Insert Lidl video into references
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("index.html")
+          s = p.read_text(encoding="utf-8")
+          section = s.find('<section class="work-section" id="referenciak">')
+          if section < 0:
+              raise SystemExit("Referenciák section not found")
+          marker = "      </div>\n    </div>\n  </section>"
+          pos = s.find(marker, section)
+          if pos < 0:
+              raise SystemExit("References grid closing marker not found")
+          video = '''        <figure class="work">
+          <video controls preload="metadata" playsinline style="display:block;width:100%;height:260px;object-fit:cover;background:#111">
+            <source src="3849.mp4" type="video/mp4">
+            A böngésző nem támogatja a videólejátszást.
+          </video>
+          <figcaption>Lidl – Nyíregyháza | 1517 m² estrich kivitelezés</figcaption>
+        </figure>
+      '''
+          if "Lidl – Nyíregyháza | 1517 m² estrich kivitelezés" in s:
+              print("Lidl video already present; no change.")
+          else:
+              s = s[:pos] + video + s[pos:]
+              p.write_text(s, encoding="utf-8")
+          PY
+      - name: Commit website update
+        run: |
+          if git diff --quiet; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html
+          git commit -m "Add Lidl Nyiregyhaza reference video"
+          git push
